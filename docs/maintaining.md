@@ -18,6 +18,12 @@ Manual steps after pushing this repository. Without them the automation degrades
 4. **Labels.** Create the labels `listing-submission`, `via-website`, `validated`, and `needs-changes` — the submission workflows apply them and will fail silently if they are missing. `via-website` matters most: GitHub only applies issue-template labels that already exist in the repository, and without it submissions from the website form are parsed against the wrong template.
 5. **Badge token.** Set the `PAT_TOKEN` secret (org-level or repository) so `update-badges.yml` can push regenerated badges past the rulesets.
 
+## Reviewing submissions
+
+Review the queue once a week. A submission labelled `validated` has passed every automated check and is waiting only on a maintainer: comment `/approve` to open its pull request, or `/reject` to close it. Nothing else moves it, so a week without a review is a week every submitter waits.
+
+A submission labelled `needs-changes` is waiting on its submitter. `stale-submissions.yml` marks it stale after 14 days without activity and closes it 7 days later. Any edit or comment resets the clock.
+
 ## CODEOWNERS
 
 `.github/CODEOWNERS` names individual maintainers rather than `@Nano-Collective/core-team`, and every path requires their review. Combined with the review ruleset's code-owner requirement, this is the gate that stops automation-created submission PRs — built from hostile submitter input — from merging without a human maintainer's approval. Add new maintainers there directly.

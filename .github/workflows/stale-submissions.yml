@@ -1,0 +1,40 @@
+# Closes listing submissions that were sent back and never fixed.
+#
+# A submission labelled `needs-changes` waits on its submitter. If nothing
+# happens for 14 days it is marked stale with a note, and closed 7 days after
+# that. Any activity from anyone, such as an edit that re-runs validation,
+# removes the stale label and restarts the clock.
+#
+# Only `needs-changes`. A `validated` submission is waiting on a maintainer, not
+# the submitter, and closing it would punish the wrong person.
+name: Close stale submissions
+
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@1e223db275d687790206a7acac4d1a11bd6fe629 # v10.4.0
+        with:
+          only-issue-labels: "listing-submission,needs-changes"
+          days-before-issue-stale: 14
+          days-before-issue-close: 7
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          stale-issue-label: "stale"
+          close-issue-reason: "not_planned"
+          stale-issue-message: >
+            This submission has been waiting on changes for two weeks. Edit the
+            issue to fix the problems listed above and validation will run
+            again. If nothing changes, it will close in 7 days. You are welcome
+            to submit again at any time.
+          close-issue-message: >
+            Closing, as the requested changes have not been made. Thanks for
+            the suggestion. A new submission is always welcome.
