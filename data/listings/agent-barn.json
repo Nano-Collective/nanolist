@@ -1,0 +1,23 @@
+{
+  "slug": "agent-barn",
+  "name": "Agent Barn",
+  "description": "Open-source (Apache-2.0) control plane for AI agents. Teams talk to agents in Slack, Teams, Telegram, Discord or email, agents work across Jira, GitHub and Confluence, and every conversation, tool call, log and cost is recorded. Runs Hermes and OpenClaw on your own Kubernetes with Helm.",
+  "url": "https://agentbarn.dev",
+  "author": "aai-labs",
+  "categories": ["agent-frameworks"],
+  "tags": [],
+  "attributes": {
+    "openSource": false,
+    "localFirst": false,
+    "privacyFirst": false,
+    "selfHostable": false
+  },
+  "pricing": "open-source",
+  "license": "Apache-2.0",
+  "github": "https://github.com/aai-labs/agent-barn",
+  "icon": "/icons/agent-barn.ico",
+  "submittedBy": "gaurav-aai",
+  "addedAt": "2026-12-01",
+  "recommendedAt": null,
+  "status": "active"
+}
