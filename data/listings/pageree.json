@@ -1,0 +1,23 @@
+{
+  "slug": "pageree",
+  "name": "Pageree",
+  "description": "Your assistant publishes landing pages, sends every lead to your email or CRM, and reads section-by-section visitor data to improve each page. Nothing goes live until you approve it.",
+  "url": "https://pageree.com",
+  "author": "Pageree",
+  "categories": ["productivity"],
+  "tags": ["automation"],
+  "attributes": {
+    "openSource": false,
+    "localFirst": false,
+    "privacyFirst": false,
+    "selfHostable": false
+  },
+  "pricing": "freemium",
+  "license": null,
+  "github": null,
+  "icon": "/icons/pageree.ico",
+  "submittedBy": "sdkfuyr",
+  "addedAt": "2026-12-01",
+  "recommendedAt": null,
+  "status": "active"
+}
