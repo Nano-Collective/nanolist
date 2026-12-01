@@ -1,0 +1,23 @@
+{
+  "slug": "agent-qa",
+  "name": "agent-qa",
+  "description": "Natural-language web, Android and iOS QA via CLI/MCP, with persistent memidex memory and evidence-gated self-improvement. Free CLI under FSL-1.1-ALv2; competing commercial offerings are restricted, and model/infrastructure costs are separate.",
+  "url": "https://vostride.com",
+  "author": "vostride",
+  "categories": ["coding-assistants"],
+  "tags": ["agents", "automation", "byok", "cli", "web-ui"],
+  "attributes": {
+    "openSource": false,
+    "localFirst": false,
+    "privacyFirst": false,
+    "selfHostable": false
+  },
+  "pricing": "free",
+  "license": "FSL-1.1-ALv2",
+  "github": "https://github.com/vostride/agent-qa",
+  "icon": "/icons/agent-qa.ico",
+  "submittedBy": "pranshuchittora",
+  "addedAt": "2026-12-01",
+  "recommendedAt": null,
+  "status": "active"
+}
