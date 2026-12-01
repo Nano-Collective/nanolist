@@ -1,0 +1,23 @@
+{
+  "slug": "agentstats",
+  "name": "agentstats",
+  "description": "Python statistical analysis for repeated AI-agent benchmark runs: significance tests, run-count planning and leaderboard uncertainty audits. Analyzes run tables; does not execute agents or establish production performance.",
+  "url": "https://github.com/RishabhPande/agentstats",
+  "author": "Rishabh Pande",
+  "categories": ["evals-observability"],
+  "tags": ["python", "evals"],
+  "attributes": {
+    "openSource": false,
+    "localFirst": false,
+    "privacyFirst": false,
+    "selfHostable": false
+  },
+  "pricing": "open-source",
+  "license": "MIT",
+  "github": "https://github.com/RishabhPande/agentstats",
+  "icon": "/icons/agentstats.ico",
+  "submittedBy": "RishabhPande",
+  "addedAt": "2026-12-01",
+  "recommendedAt": null,
+  "status": "active"
+}
