@@ -1,0 +1,23 @@
+{
+  "slug": "bestllmfor",
+  "name": "BestLLMFor",
+  "description": "Educational guides and browser tools for planning local open-weight LLMs: hardware selection, VRAM and quantization estimates. No hosted inference. Free resources with optional paid guides.",
+  "url": "https://bestllmfor.com/",
+  "author": "QuelLLM project team",
+  "categories": ["learning-resources"],
+  "tags": ["local-llm", "gguf", "gpu", "quantization"],
+  "attributes": {
+    "openSource": false,
+    "localFirst": false,
+    "privacyFirst": false,
+    "selfHostable": false
+  },
+  "pricing": "freemium",
+  "license": null,
+  "github": null,
+  "icon": "/icons/bestllmfor.png",
+  "submittedBy": "MGM-FALCON",
+  "addedAt": "2026-12-01",
+  "recommendedAt": null,
+  "status": "active"
+}
