@@ -1,0 +1,23 @@
+{
+  "slug": "cloudgpu",
+  "name": "CloudGPU",
+  "description": "OpenAI-compatible model API at cloudgpu.app/v1 plus per-minute GPU rental (including RTX 5090) on one prepaid balance. An MCP server (npm cloudgpu-mcp) lets AI agents call models and rent GPUs themselves. Pay by card or USDT.",
+  "url": "https://cloudgpu.app",
+  "author": "CloudGPU",
+  "categories": ["model-serving", "compute"],
+  "tags": ["api", "openai-compatible", "gpu", "cloud", "llm", "agents"],
+  "attributes": {
+    "openSource": false,
+    "localFirst": false,
+    "privacyFirst": false,
+    "selfHostable": false
+  },
+  "pricing": "paid",
+  "license": null,
+  "github": "https://github.com/mrhy7176/cloudgpu-mcp",
+  "icon": "/icons/cloudgpu.ico",
+  "submittedBy": "cloudgpuapp",
+  "addedAt": "2026-12-01",
+  "recommendedAt": null,
+  "status": "active"
+}
