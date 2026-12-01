@@ -1,0 +1,23 @@
+{
+  "slug": "peerbrush",
+  "name": "PeerBrush",
+  "description": "Free GPLv3 desktop editor for layered painting. An optional local MCP server lets a compatible AI client inspect the canvas and edit one layer while you work on another. Cloud data handling depends on the connected client. Demo: https://peerbrush.com/#demo",
+  "url": "https://peerbrush.com/",
+  "author": "Deftr0y",
+  "categories": ["productivity"],
+  "tags": ["desktop-app", "editor", "collaboration", "rust"],
+  "attributes": {
+    "openSource": true,
+    "localFirst": true,
+    "privacyFirst": false,
+    "selfHostable": false
+  },
+  "pricing": "open-source",
+  "license": "GPL-3.0",
+  "github": "https://github.com/Deftr0y/PeerBrush",
+  "icon": null,
+  "submittedBy": "Deftr0y",
+  "addedAt": "2026-12-01",
+  "recommendedAt": null,
+  "status": "active"
+}
