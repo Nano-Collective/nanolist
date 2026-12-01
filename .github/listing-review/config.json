@@ -1,0 +1,22 @@
+{
+  "spamPoints": {
+    "accountUnder7d": 40,
+    "accountUnder30d": 20,
+    "accountUnder90d": 10,
+    "emptyAccount": 10,
+    "burst3": 15,
+    "burst5": 25,
+    "manyDomains": 10,
+    "trackingLink": 30,
+    "injection": 40,
+    "resubmission": 20,
+    "thinSaas": 5,
+    "offForm": 5
+  },
+  "modelSpamWeight": 0.5,
+  "spamThresholds": { "suspect": 35, "likely": 60 },
+  "bands": { "strong": 8, "ok": 5 },
+  "recommendMinTotal": 7,
+  "maxModelRunsPerIssue": 4,
+  "sweepCap": 10
+}
