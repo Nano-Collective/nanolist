@@ -1,0 +1,23 @@
+{
+  "slug": "design-os-studio",
+  "name": "DESIGN:OS Studio",
+  "description": "Free, source-available desktop design tool built in Rust. Opens and writes .fig files on your own disk, runs your own coding agent CLI on the open file with your own sign-in, and ships a local MCP server (designos-mcp) for headless edits. No account or API key needed.",
+  "url": "https://jangtrinh.github.io/design-os-studio/",
+  "author": "Jang Trịnh (@jangtrinh)",
+  "categories": ["coding-assistants", "agent-frameworks"],
+  "tags": ["agents", "coding-agent", "desktop-app"],
+  "attributes": {
+    "openSource": false,
+    "localFirst": true,
+    "privacyFirst": true,
+    "selfHostable": false
+  },
+  "pricing": "free",
+  "license": "PolyForm Shield 1.0.0",
+  "github": "https://github.com/jangtrinh/design-os-studio",
+  "icon": null,
+  "submittedBy": "jangtrinh",
+  "addedAt": "2026-12-01",
+  "recommendedAt": null,
+  "status": "active"
+}
