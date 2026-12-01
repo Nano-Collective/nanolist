@@ -1,0 +1,76 @@
+# Labels listing submissions that arrived without the submission label.
+#
+# Validation only runs on issues labelled `listing-submission`, which the issue
+# form applies. Submissions opened through the API or CLI, often by an agent
+# acting for the submitter, skip the form and so skip validation entirely: no
+# feedback, and nothing in the queue a maintainer reads.
+#
+# This spots them by shape (the form's own `### Name` and `### URL` headings, or
+# a `[Listing]` title) and adds the label. The label is added with
+# NANOLIST_BOT_TOKEN, because a label added with the default github.token does
+# not trigger other workflows, and the `labeled` event is what starts
+# validate-submission.yml. Without the token it comments instead, pointing the
+# submitter at the form.
+#
+# SECURITY: the title and body are hostile. They are read from the typed
+# `context` payload and only tested against fixed patterns; nothing from them is
+# written back.
+name: Label submissions
+
+on:
+  issues:
+    types: [opened]
+  # Run by hand to sweep the issues already open.
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find and label unlabelled submissions
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        env:
+          HAS_BOT_TOKEN: ${{ secrets.NANOLIST_BOT_TOKEN != '' }}
+        with:
+          github-token: ${{ secrets.NANOLIST_BOT_TOKEN || github.token }}
+          script: |
+            const { owner, repo } = context.repo;
+
+            const looksLikeSubmission = (issue) => {
+              const body = issue.body ?? "";
+              const formShaped = /^### Name\s*$/m.test(body) && /^### URL\s*$/m.test(body);
+              const titled = /^\s*\[Listing\]/i.test(issue.title ?? "");
+              return formShaped || titled;
+            };
+            const isLabelled = (issue) =>
+              (issue.labels ?? []).some((l) => (typeof l === "string" ? l : l.name) === "listing-submission");
+
+            const issues =
+              context.eventName === "workflow_dispatch"
+                ? (await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: "open" }))
+                    .filter((i) => !i.pull_request)
+                : [context.payload.issue];
+
+            for (const issue of issues) {
+              if (isLabelled(issue) || !looksLikeSubmission(issue)) continue;
+
+              if (process.env.HAS_BOT_TOKEN === "true") {
+                await github.rest.issues.addLabels({
+                  owner, repo, issue_number: issue.number, labels: ["listing-submission"],
+                });
+                core.info(`Labelled #${issue.number} for validation.`);
+              } else {
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: issue.number,
+                  body: [
+                    "This looks like a listing submission, but it was not opened through the submission form, so it has not been validated.",
+                    "",
+                    "Please submit it again using the **Submit a listing** form: <https://github.com/Nano-Collective/nanolist/issues/new/choose>.",
+                  ].join("\n"),
+                });
+                core.info(`Asked #${issue.number} to use the form (no bot token).`);
+              }
+            }
