@@ -5,9 +5,14 @@
 # indirection — never via `${{ }}` interpolation inside the script text.
 name: Validate submission
 
+# One run per new submission. The issue form creates the issue with its labels
+# already on, and GitHub still sends a `labeled` event for each of them, so
+# `opened` plus every `labeled` meant three runs and two cancellations. A
+# submission now validates when it gains `listing-submission` (from the form,
+# by hand, or by automation) and again whenever it is edited.
 on:
   issues:
-    types: [opened, edited, labeled]
+    types: [edited, labeled]
 
 permissions:
   contents: read
@@ -19,7 +24,9 @@ concurrency:
 
 jobs:
   validate:
-    if: contains(github.event.issue.labels.*.name, 'listing-submission')
+    if: >-
+      contains(github.event.issue.labels.*.name, 'listing-submission') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'listing-submission')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -39,17 +46,26 @@ jobs:
 
       # Website-prefilled issues (label `via-website`, applied by the issue
       # template itself) use the all-input template; hand-filled issues use the
-      # dropdown one. VIA_WEBSITE is a workflow-computed boolean, not user text.
+      # dropdown one. The labels are read fresh rather than from the event: a
+      # `labeled` event's payload can predate the form's other label, and the
+      # wrong template parses every field wrong. Label names are set by
+      # maintainers, and only a fixed path is written out.
       - name: Select issue template
         id: template
-        env:
-          VIA_WEBSITE: ${{ contains(github.event.issue.labels.*.name, 'via-website') }}
-        run: |
-          if [ "$VIA_WEBSITE" = "true" ]; then
-            echo "path=.github/ISSUE_TEMPLATE/submit-listing-web.yml" >> "$GITHUB_OUTPUT"
-          else
-            echo "path=.github/ISSUE_TEMPLATE/submit-listing.yml" >> "$GITHUB_OUTPUT"
-          fi
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        with:
+          script: |
+            const { data: labels } = await github.rest.issues.listLabelsOnIssue({
+              ...context.repo,
+              issue_number: context.payload.issue.number,
+            });
+            const viaWebsite = labels.some((label) => label.name === "via-website");
+            core.setOutput(
+              "path",
+              viaWebsite
+                ? ".github/ISSUE_TEMPLATE/submit-listing-web.yml"
+                : ".github/ISSUE_TEMPLATE/submit-listing.yml",
+            );
 
       - name: Parse issue form
         id: parser
