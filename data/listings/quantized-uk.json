@@ -1,0 +1,23 @@
+{
+  "slug": "quantized-uk",
+  "name": "quantized.uk",
+  "description": "Free, no-signup reference for running quantized LLMs on your own hardware. The VRAM calculator estimates weights plus KV cache for a model, quantization format and context length against your GPU or Mac. A model index and per-GPU pages show what fits, including NVIDIA, AMD and Apple Silicon.",
+  "url": "https://quantized.uk/",
+  "author": "quantized.uk",
+  "categories": ["local-inference", "learning-resources"],
+  "tags": [],
+  "attributes": {
+    "openSource": false,
+    "localFirst": false,
+    "privacyFirst": false,
+    "selfHostable": false
+  },
+  "pricing": "free",
+  "license": null,
+  "github": null,
+  "icon": "/icons/quantized-uk.png",
+  "submittedBy": "sheephess9527",
+  "addedAt": "2026-12-08",
+  "recommendedAt": null,
+  "status": "active"
+}
